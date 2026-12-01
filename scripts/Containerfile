@@ -7,7 +7,7 @@
 # Dependabot (.github/dependabot.yml) proposes updates to this base image.
 # Fedora's own image, from its Quay mirror: Dependabot may only contact a
 # fixed list of registries, and registry.fedoraproject.org is not on it.
-FROM quay.io/fedora/fedora:44
+FROM quay.io/fedora/fedora:45
 
 RUN dnf -y install \
         gcc-c++ clang compiler-rt libasan libubsan \
