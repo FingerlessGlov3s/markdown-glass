@@ -1,6 +1,6 @@
 # Building Markdown Glass
 
-Everything builds and tests inside a Fedora 44 container, so the only thing
+Everything builds and tests inside a Fedora 45 container, so the only thing
 needed on the host is podman. The first run builds the container image, which
 takes a few minutes.
 
@@ -66,7 +66,7 @@ scripts/package.sh all           # every target, two at a time
 
 | Target | Container | Package |
 |---|---|---|
-| `fedora-43`, `fedora-44` | Fedora | RPM |
+| `fedora-44`, `fedora-45` | Fedora | RPM |
 | `almalinux-10` | AlmaLinux 10 with EPEL | RPM |
 | `opensuse-tumbleweed`, `opensuse-leap-16` | openSUSE | RPM |
 | `debian-13`, `ubuntu-26.04`, `ubuntu-26.10` | Debian / Ubuntu | .deb (CPack) |
@@ -226,7 +226,7 @@ scripts/container.sh build/default/src/markdown-glass --screenshot window.png RE
 
 ## Building without the container
 
-On Fedora 44 the build needs `gcc-c++`, `cmake`, `ninja-build`,
+On Fedora 45 the build needs `gcc-c++`, `cmake`, `ninja-build`,
 `qt6-qtbase-devel`, `qt6-qtsvg-devel` and `kf6-syntax-highlighting-devel`,
 plus `qt6-qtimageformats` at run time for WebP images
 (see [scripts/Containerfile](../scripts/Containerfile) for the full list), then:
@@ -243,9 +243,8 @@ ctest --test-dir build/default
   plugins at run time.
 - KDE Frameworks 6 SyntaxHighlighting.
 - [cmark-gfm](https://github.com/github/cmark-gfm), GitHub's markdown parser,
-  vendored as a git submodule in `third_party/`, pinned to commit `27d942c`
-  (0.29.0.gfm.13 plus a fix for undefined behaviour in autolink parsing,
-  not yet in a tagged release) and linked statically.
+  vendored as a git submodule in `third_party/`, pinned to the 0.29.0.gfm.14
+  release and linked statically.
 
 ## Code structure
 

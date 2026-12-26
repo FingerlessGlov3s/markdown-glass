@@ -13,13 +13,13 @@ namespace md {
 // A run of inline text sharing the same formatting.
 struct Span {
     enum Flag : quint16 {
-        Bold = 1 << 0,
-        Italic = 1 << 1,
-        Strike = 1 << 2,
-        Code = 1 << 3,
-        Kbd = 1 << 4,
-        Sub = 1 << 5,
-        Sup = 1 << 6,
+        Bold = 1U << 0U,
+        Italic = 1U << 1U,
+        Strike = 1U << 2U,
+        Code = 1U << 3U,
+        Kbd = 1U << 4U,
+        Sub = 1U << 5U,
+        Sup = 1U << 6U,
     };
     Q_DECLARE_FLAGS(Flags, Flag)
     int start = 0;

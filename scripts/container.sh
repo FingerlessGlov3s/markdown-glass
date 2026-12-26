@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # The tag carries a hash of the Containerfile, so editing it rebuilds the image.
 CONTAINERFILE="$ROOT/scripts/Containerfile"
-IMAGE="${MDGLASS_IMAGE:-localhost/markdown-glass-build:f44-$(sha256sum "$CONTAINERFILE" | cut -c1-12)}"
+IMAGE="${MDGLASS_IMAGE:-localhost/markdown-glass-build:f45-$(sha256sum "$CONTAINERFILE" | cut -c1-12)}"
 
 if ! podman image exists "$IMAGE"; then
     podman build -t "$IMAGE" -f "$CONTAINERFILE" "$ROOT/scripts"
