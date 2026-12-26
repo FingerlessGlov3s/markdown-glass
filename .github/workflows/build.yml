@@ -91,6 +91,7 @@ jobs:
           - almalinux-10
           - opensuse-tumbleweed
           - opensuse-leap-16
+          - opensuse-leap-16.1
           - debian-13
           - ubuntu-26.04
           - ubuntu-26.10

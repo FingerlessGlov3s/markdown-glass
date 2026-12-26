@@ -42,7 +42,7 @@ Every package is built for both x86_64 and arm64.
 | Fedora 44, 45 | `.fc44` / `.fc45` RPM |
 | AlmaLinux / RHEL 10 | `.el10` RPM (needs [EPEL](https://docs.fedoraproject.org/en-US/epel/) for KDE Frameworks) |
 | openSUSE Tumbleweed | `.tw` RPM |
-| openSUSE Leap 16 | `.leap16` RPM |
+| openSUSE Leap 16.0, 16.1 | `.leap16` / `.leap16.1` RPM |
 | Debian 13 | `debian13` .deb |
 | Ubuntu 26.04, 26.10 | `ubuntu26.04` / `ubuntu26.10` .deb |
 | Anything else, including Ubuntu 24.04 | AppImage |
