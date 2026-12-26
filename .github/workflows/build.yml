@@ -145,6 +145,16 @@ jobs:
           path: packages
           merge-multiple: true
 
+      # GitHub turns the "~" in the .deb names into "." on upload. Rename them
+      # first, so SHA256SUMS and the attestations name the files people download.
+      - name: Name the packages as they will be downloaded
+        run: |
+          cd packages
+          shopt -s nullglob
+          for f in *~*; do
+            mv -- "$f" "${f//\~/.}"
+          done
+
       # Lets anyone check a download came from this workflow and commit:
       #   gh attestation verify <file> --repo <owner>/markdown-glass
       # Attestations need a public repository (or a paid plan for a private one).

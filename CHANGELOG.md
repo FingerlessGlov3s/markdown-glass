@@ -11,6 +11,9 @@ progress goes under `## [Unreleased]`, which is not published.
 
 ## [Unreleased]
 
+- The `SHA256SUMS` file of a release now lists the `.deb` packages under the
+  names they download as.
+
 ## [0.2.1] - 2026-12-26
 
 - Adds packages for Fedora 45 and openSUSE Leap 16.1. Fedora 43, now past its
