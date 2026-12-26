@@ -39,7 +39,7 @@ Every package is built for both x86_64 and arm64.
 
 | Distribution | Package |
 |---|---|
-| Fedora 43, 44 | `.fc43` / `.fc44` RPM |
+| Fedora 44, 45 | `.fc44` / `.fc45` RPM |
 | AlmaLinux / RHEL 10 | `.el10` RPM (needs [EPEL](https://docs.fedoraproject.org/en-US/epel/) for KDE Frameworks) |
 | openSUSE Tumbleweed | `.tw` RPM |
 | openSUSE Leap 16 | `.leap16` RPM |
@@ -48,7 +48,7 @@ Every package is built for both x86_64 and arm64.
 | Anything else, including Ubuntu 24.04 | AppImage |
 
 ```bash
-sudo dnf install ./markdown-glass-*.fc44.x86_64.rpm      # Fedora, AlmaLinux
+sudo dnf install ./markdown-glass-*.fc45.x86_64.rpm      # Fedora, AlmaLinux
 sudo zypper install ./markdown-glass-*.tw.x86_64.rpm     # openSUSE
 sudo apt install ./markdown-glass_*ubuntu26.04_amd64.deb # Debian, Ubuntu
 ```

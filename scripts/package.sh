@@ -25,8 +25,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # target  image  build script
 TARGETS="
-fedora-43           registry.fedoraproject.org/fedora:43        build-rpm.sh
 fedora-44           registry.fedoraproject.org/fedora:44        build-rpm.sh
+fedora-45           registry.fedoraproject.org/fedora:45        build-rpm.sh
 almalinux-10        docker.io/library/almalinux:10              build-rpm.sh
 opensuse-tumbleweed registry.opensuse.org/opensuse/tumbleweed   build-rpm.sh
 opensuse-leap-16    registry.opensuse.org/opensuse/leap:16.0    build-rpm.sh

@@ -19,8 +19,8 @@ std::optional<QHostAddress> embeddedIpv4(const QHostAddress &address)
     static const auto compatible = QHostAddress::parseSubnet(QStringLiteral("::/96"));
     const Q_IPV6ADDR bytes = address.toIPv6Address();
     auto ipv4 = [&bytes](int at) {
-        return QHostAddress(quint32(bytes[at]) << 24 | quint32(bytes[at + 1]) << 16 | quint32(bytes[at + 2]) << 8
-                            | bytes[at + 3]);
+        return QHostAddress(quint32(bytes[at]) << 24U | quint32(bytes[at + 1]) << 16U | quint32(bytes[at + 2]) << 8U
+                            | quint32(bytes[at + 3]));
     };
     if (address.isInSubnet(nat64) || address.isInSubnet(compatible))
         return ipv4(12);

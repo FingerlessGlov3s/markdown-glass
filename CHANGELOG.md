@@ -11,6 +11,8 @@ progress goes under `## [Unreleased]`, which is not published.
 
 ## [Unreleased]
 
+- Adds a package for Fedora 45. Fedora 43, now past its end of life, no longer
+  gets one.
 - Fixes a memory safety flaw in the markdown parser (GHSA-84x9-qqwv-3w4q),
   where a crafted footnote reference could make stray memory appear in the
   document.

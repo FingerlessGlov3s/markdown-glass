@@ -59,11 +59,15 @@ if [[ "$ID" == fedora ]]; then
 fi
 
 # On Fedora, confirm the distribution's hardening flags (PIE, RELRO, stack
-# protector, fortify, CET) reached the binary. annocheck needs the debuginfo.
-# It unpacks into the current directory, and the checkout is read-only.
+# protector, fortify, CET) reached the binary. annocheck needs the debuginfo,
+# unpacked here rather than passed as --debug-rpm: annocheck 13.28 (Fedora 45)
+# rejects the temporary directory it makes for that option. It also unpacks
+# into the current directory, and the checkout is read-only.
 if [[ "$ID" == fedora ]]; then
-    (cd "$WORK" && annocheck --ignore-unknown \
-        --debug-rpm="$(find "$TOP/RPMS" -name 'markdown-glass-debuginfo-*.rpm' | head -1)" \
+    debuginfo=$(find "$TOP/RPMS" -name 'markdown-glass-debuginfo-*.rpm' | head -1)
+    rm -rf "$WORK/debuginfo" && mkdir -p "$WORK/debuginfo"
+    rpm2cpio "$debuginfo" | (cd "$WORK/debuginfo" && cpio -idm --quiet)
+    (cd "$WORK" && annocheck --ignore-unknown --debug-dir="$WORK/debuginfo/usr/lib/debug" \
         "$OUT"/markdown-glass-*.rpm)
 fi
 ls -la "$OUT"
