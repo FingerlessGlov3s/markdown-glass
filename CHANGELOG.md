@@ -11,6 +11,12 @@ progress goes under `## [Unreleased]`, which is not published.
 
 ## [Unreleased]
 
+- Fixes a memory safety flaw in the markdown parser (GHSA-84x9-qqwv-3w4q),
+  where a crafted footnote reference could make stray memory appear in the
+  document.
+- Known issue from the updated parser: in square brackets starting with `^`
+  that match no footnote, text after code, HTML or a line break is not shown.
+
 ## [0.2.0] - 2026-10-19
 
 - Very large documents open about three times faster and re-flow after a

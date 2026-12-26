@@ -61,6 +61,12 @@ void TestHostile::documents_data()
     QTest::addColumn<QByteArray>("source");
 
     QTest::newRow("empty") << QByteArray();
+    // Footnote references whose text is more than one node, or spans lines:
+    // the parser has read freed or unrelated memory on these (GHSA-84x9-qqwv-3w4q).
+    QTest::newRow("split footnote references")
+        << QByteArray("[^aaaaaaaaaaaa]\n\n[^abc\ndefghijklmnop]\n\n> [^a\n> bbbbbbbbbbbbbbbb]\n\n"
+                      "[^a&amp;bbbbbbbbbbbb] [^`c`ddddddddddd] [^<b>eeeeeeeeeeee</b>] [^www.ffffffffffff]\n")
+               .repeated(500);
     QTest::newRow("nul bytes") << QByteArray(4096, '\0');
     QTest::newRow("invalid utf8") << QByteArray("# \xff\xfe\xfd title\n\n\xc3\x28 text \xf0\x28\x8c\x28\n");
     QTest::newRow("deep quotes") << QByteArray(20000, '>') + " x\n";
