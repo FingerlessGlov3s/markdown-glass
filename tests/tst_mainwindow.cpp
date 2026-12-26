@@ -205,7 +205,13 @@ void TestMainWindow::dragAndDrop()
     mime.setUrls(
         {QUrl::fromLocalFile(m_a), QUrl::fromLocalFile(m_b), QUrl(QStringLiteral("https://example.invalid/x.md"))});
 
-    QDragEnterEvent enter(QPoint(10, 10), Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
+    // Qt 6.12 added a QPointF constructor and deprecated the QPoint one.
+#if QT_VERSION >= QT_VERSION_CHECK(6, 12, 0)
+    const QPointF enterAt(10, 10);
+#else
+    const QPoint enterAt(10, 10);
+#endif
+    QDragEnterEvent enter(enterAt, Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
     QApplication::sendEvent(window, &enter);
     QVERIFY(enter.isAccepted());
     QDropEvent drop(QPointF(10, 10), Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
