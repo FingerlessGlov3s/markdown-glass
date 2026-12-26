@@ -13,8 +13,8 @@ progress goes under `## [Unreleased]`, which is not published.
 
 ## [0.2.1] - 2026-12-26
 
-- Adds a package for Fedora 45. Fedora 43, now past its end of life, no longer
-  gets one.
+- Adds packages for Fedora 45 and openSUSE Leap 16.1. Fedora 43, now past its
+  end of life, no longer gets one.
 - Fixes a memory safety flaw in the markdown parser (GHSA-84x9-qqwv-3w4q),
   where a crafted footnote reference could make stray memory appear in the
   document.

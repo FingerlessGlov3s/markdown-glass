@@ -23,7 +23,7 @@ case "$ID" in
         dnf -y -q builddep "$SPEC"
         ;;
     opensuse-tumbleweed|opensuse-leap)
-        if [[ "$ID" == opensuse-tumbleweed ]]; then DIST=".tw"; else DIST=".leap${VERSION_ID%%.*}"; fi
+        if [[ "$ID" == opensuse-tumbleweed ]]; then DIST=".tw"; else DIST=".leap${VERSION_ID%.0}"; fi  # .leap16, .leap16.1: names must differ
         zypper -q --non-interactive refresh
         zypper -q --non-interactive install rpm-build rpmlint dejavu-fonts tar gzip \
             cmake gcc-c++ desktop-file-utils libQt6Svg6 \

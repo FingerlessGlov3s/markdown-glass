@@ -68,7 +68,7 @@ scripts/package.sh all           # every target, two at a time
 |---|---|---|
 | `fedora-44`, `fedora-45` | Fedora | RPM |
 | `almalinux-10` | AlmaLinux 10 with EPEL | RPM |
-| `opensuse-tumbleweed`, `opensuse-leap-16` | openSUSE | RPM |
+| `opensuse-tumbleweed`, `opensuse-leap-16`, `opensuse-leap-16.1` | openSUSE | RPM |
 | `debian-13`, `ubuntu-26.04`, `ubuntu-26.10` | Debian / Ubuntu | .deb (CPack) |
 | `appimage` | Ubuntu 22.04 | AppImage |
 

@@ -30,6 +30,7 @@ fedora-45           registry.fedoraproject.org/fedora:45        build-rpm.sh
 almalinux-10        docker.io/library/almalinux:10              build-rpm.sh
 opensuse-tumbleweed registry.opensuse.org/opensuse/tumbleweed   build-rpm.sh
 opensuse-leap-16    registry.opensuse.org/opensuse/leap:16.0    build-rpm.sh
+opensuse-leap-16.1  registry.opensuse.org/opensuse/leap:16.1    build-rpm.sh
 debian-13           docker.io/library/debian:13                 build-deb.sh
 ubuntu-26.04        docker.io/library/ubuntu:26.04              build-deb.sh
 ubuntu-26.10        docker.io/library/ubuntu:26.10              build-deb.sh
